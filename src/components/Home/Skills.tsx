@@ -20,13 +20,10 @@ import {
   Cloud,
   Layers,
   Box,
-  Cpu,
-  Sparkles,
-  Zap,
-  Bot,
-  Gauge,
+  Monitor,
   Network,
-  TrendingUp,
+  Terminal,
+  Workflow,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { EASE_PREMIUM } from "../../utils/animations";
@@ -42,65 +39,66 @@ interface TechCategory {
   items: TechStackItem[];
 }
 
-// Grouped by what they actually are, and pulled from real, current project
-// work — not a one-time-use kitchen sink, but the tools that show up
-// repeatedly: Gemini/Groq/Pinecone across the RAG assistant, GitHub radar,
-// and Mind Forge; XGBoost from the ISRO hackathon submission; Framer
-// Motion + GSAP, which this entire site runs on; Redis from the Context
-// Engineering Toolkit's production hardening pass.
 const techCategories: TechCategory[] = [
   {
-    label: "Languages",
+    label: "Frontend development",
     items: [
-      { name: "JavaScript", icon: Code },
+      { name: "HTML", icon: Code },
+      { name: "CSS", icon: Code },
+      { name: "JavaScript", icon: Braces },
       { name: "TypeScript", icon: Braces },
-      { name: "Python", icon: Code },
-      { name: "C++", icon: Cpu },
-    ],
-  },
-  {
-    label: "Frontend & Motion",
-    items: [
       { name: "React", icon: Layers },
+      { name: "Next.js", icon: Layers },
+      { name: "Material UI", icon: Monitor },
       { name: "Tailwind CSS", icon: Wind },
-      { name: "Framer Motion", icon: Sparkles },
-      { name: "GSAP", icon: Zap },
     ],
   },
   {
-    label: "Backend & Data",
+    label: "Backend development",
     items: [
       { name: "Node.js", icon: Server },
       { name: "Express.js", icon: Server },
-      { name: "FastAPI", icon: Zap },
+      { name: "NestJS", icon: Server },
+      { name: "REST APIs", icon: Network },
+      { name: "Socket.IO", icon: Network },
+    ],
+  },
+  {
+    label: "Databases & cloud",
+    items: [
       { name: "MongoDB", icon: Database },
       { name: "Supabase", icon: Database },
-      { name: "Redis", icon: Database },
+      { name: "Firebase", icon: Cloud },
+      { name: "AWS", icon: Cloud },
     ],
   },
   {
-    label: "AI & ML",
-    items: [
-      { name: "Gemini", icon: Bot },
-      { name: "Groq", icon: Gauge },
-      { name: "Pinecone", icon: Network },
-      { name: "XGBoost", icon: TrendingUp },
-    ],
-  },
-  {
-    label: "DevOps & Tooling",
+    label: "DevOps & deployment",
     items: [
       { name: "Docker", icon: Box },
+      { name: "Kubernetes", icon: Box },
       { name: "Git", icon: GitBranch },
       { name: "GitHub", icon: Github },
-      { name: "Vercel", icon: Cloud },
-      { name: "Render", icon: Cloud },
+      { name: "Nginx", icon: Server },
+      { name: "PM2", icon: Terminal },
+      { name: "Linux", icon: Terminal },
+    ],
+  },
+  {
+    label: "Tools & integrations",
+    items: [
+      { name: "Redux Toolkit", icon: Layers },
+      { name: "Postman", icon: Network },
+      { name: "OpenAI APIs", icon: Network },
+      { name: "VS Code", icon: Code },
+      { name: "n8n", icon: Workflow },
+      { name: "Figma", icon: Monitor },
+      { name: "Claude", icon: Braces },
     ],
   },
 ];
 
-const allTools = techCategories.flatMap((c) => c.items);
-const totalTools = allTools.length;
+const allTools = techCategories.flatMap((category) => category.items);
 
 /* ------------------------------ Animations ------------------------------ */
 const sectionVariants: Variants = {
@@ -259,14 +257,6 @@ const Skills: React.FC = () => {
               Technologies
             </SplitText>
           </h2>
-          <motion.p
-            variants={sectionVariants}
-            className="mt-10 text-lg sm:text-xl text-muted-foreground leading-relaxed"
-          >
-            {totalTools} tools across {techCategories.length} domains — from
-            DSA fundamentals to production AI/ML systems, the stack I
-            actually reach for, not a resume list.
-          </motion.p>
         </motion.div>
 
         {/* Continuous ticker */}
