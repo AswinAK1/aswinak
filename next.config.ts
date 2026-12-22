@@ -8,6 +8,7 @@ const publicAssetCache = [
 ];
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   outputFileTracingRoot: __dirname,
   turbopack: { root: __dirname },
   async headers() {
