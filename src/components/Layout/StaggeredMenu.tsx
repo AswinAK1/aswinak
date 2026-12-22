@@ -1,6 +1,5 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import "./StaggeredMenu.css";
 
 export interface StaggeredMenuItem {
   label: string;
@@ -58,7 +57,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   const textInnerRef = useRef<HTMLSpanElement | null>(null);
   const textWrapRef = useRef<HTMLSpanElement | null>(null);
-  const [textLines, setTextLines] = useState<string[]>(["Menu", "Close"]);
+  const [textLines, setTextLines] = useState<string[]>(["Menu"]);
 
   const openTlRef = useRef<gsap.core.Timeline | null>(null);
   const closeTweenRef = useRef<gsap.core.Tween | null>(null);
@@ -92,7 +91,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       preLayerElsRef.current = preLayers;
 
       const offscreen = position === "left" ? -100 : 100;
-      gsap.set([panel, ...preLayers], { xPercent: offscreen });
+      gsap.set([panel, ...preLayers], { xPercent: offscreen, visibility: "visible" });
 
       gsap.set(plusH, { transformOrigin: "50% 50%", rotate: 0 });
       gsap.set(plusV, { transformOrigin: "50% 50%", rotate: 90 });
@@ -445,7 +444,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   return (
     <div
-      className={`sm-scope fixed top-0 left-0 w-screen h-screen overflow-hidden z-40 ${
+      className={`sm-scope fixed top-0 left-0 w-screen h-screen overflow-hidden z-40 md:hidden ${
         open ? "pointer-events-auto" : "pointer-events-none"
       }`}
     >
@@ -479,7 +478,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
               <div
                 key={i}
                 className="sm-prelayer absolute top-0 right-0 h-full w-full translate-x-0"
-                style={{ background: c }}
+                style={{ background: c, visibility: "hidden" }}
               />
             ));
           })()}
@@ -505,7 +504,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           >
             {/* LEFT: NAME */}
             <span className="text-lg font-funnel font-bold tracking-tight">
-              Saurabh
+              Aswin
             </span>
 
             <div className="flex items-center gap-3">
@@ -553,9 +552,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           className="staggered-menu-panel absolute top-0 right-0 h-[100dvh] max-h-[100dvh] bg-background flex flex-col p-[6em_2em_2em_2em] overflow-y-auto z-10 backdrop-blur-[12px]"
           style={{
             WebkitBackdropFilter: "blur(12px)",
+            visibility: "hidden",
             pointerEvents: open ? "auto" : "none",
           }}
           aria-hidden={!open}
+          inert={!open}
         >
           <div className="sm-panel-inner flex-1 flex flex-col gap-5">
             <ul
