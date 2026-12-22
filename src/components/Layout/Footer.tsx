@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail, MapPin } from "lucide-react";
 import { staggerContainer, fadeUp } from "../../utils/animations";
 import { profile } from "../../utils/profile";
 import SplitText from "../SplitText";
@@ -113,6 +113,15 @@ const Footer: React.FC = () => {
                 rel="noreferrer"
               >
                 <Linkedin className="w-4 h-4" /> LinkedIn
+              </a>
+
+              <a
+                href={profile.instagram}
+                target="_blank"
+                className="flex items-center gap-3 hover:text-foreground transition-colors"
+                rel="noreferrer"
+              >
+                <Instagram className="w-4 h-4" /> Instagram
               </a>
 
             </div>
