@@ -1,7 +1,7 @@
 "use client";
 
 import { memo } from "react";
-import { Mail, Github, Linkedin, Phone, ArrowUpRight } from "lucide-react";
+import { Mail, Github, Instagram, Linkedin, Phone, ArrowUpRight } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeUp, hoverScale } from "../../utils/animations";
@@ -39,6 +39,13 @@ const Contact: React.FC = () => {
       handle: "AswinAK1",
       icon: <Github strokeWidth={1.5} className="h-6 w-6" />,
       href: profile.github,
+      external: true,
+    },
+    {
+      platform: "Instagram",
+      handle: "@code.with.aswin",
+      icon: <Instagram strokeWidth={1.5} className="h-6 w-6" />,
+      href: profile.instagram,
       external: true,
     },
   ];
