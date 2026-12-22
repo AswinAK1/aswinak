@@ -19,8 +19,9 @@ export type projectItem = {
   title: string;
   description: string;
   tech: string[];
-  link: string;
-  codeLink: string;
+  link?: string;
+  linkLabel?: string;
+  codeLink?: string;
   image?: { dark: string; light: string };
   gradientFrom: string;
   gradientTo: string;
