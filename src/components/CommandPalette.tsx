@@ -3,13 +3,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Home,
   FolderGit2,
-  Terminal,
+  BriefcaseBusiness,
   Sparkles,
   User,
   Mail,
   Github,
   Linkedin,
-  Code2,
   Copy,
   Check,
   Download,
@@ -23,6 +22,7 @@ import {
 } from "lucide-react";
 import { scrollToTarget } from "../utils/smoothScroll";
 import { acquireScrollLock, releaseScrollLock } from "../utils/scrollLock";
+import { profile } from "../utils/profile";
 import { Theme } from "../utils/constants";
 import { EASE_PREMIUM } from "../utils/animations";
 
@@ -75,13 +75,6 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
         action: () => scrollToTarget("#projects"),
       },
       {
-        id: "nav-tools",
-        label: "Go to Tools",
-        group: "Navigate",
-        icon: <Terminal size={16} />,
-        action: () => scrollToTarget("#tools"),
-      },
-      {
         id: "nav-skills",
         label: "Go to Skills",
         group: "Navigate",
@@ -96,6 +89,13 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
         action: () => scrollToTarget("#about"),
       },
       {
+        id: "nav-experience",
+        label: "Go to Experience",
+        group: "Navigate",
+        icon: <BriefcaseBusiness size={16} />,
+        action: () => scrollToTarget("#experience"),
+      },
+      {
         id: "nav-contact",
         label: "Go to Contact",
         group: "Navigate",
@@ -107,13 +107,8 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
         label: "Open GitHub",
         group: "Social",
         icon: <Github size={16} />,
-        keywords: "code repos repository",
-        action: () =>
-          window.open(
-            "https://github.com/Zephyrex21",
-            "_blank",
-            "noopener,noreferrer",
-          ),
+        keywords: "profile code repositories",
+        action: () => window.open(profile.github, "_blank", "noopener,noreferrer"),
       },
       {
         id: "social-linkedin",
@@ -123,20 +118,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
         keywords: "profile connect network",
         action: () =>
           window.open(
-            "https://www.linkedin.com/in/saurabh-raj-shekhar-8a92b73b0/",
-            "_blank",
-            "noopener,noreferrer",
-          ),
-      },
-      {
-        id: "social-leetcode",
-        label: "Open LeetCode",
-        group: "Social",
-        icon: <Code2 size={16} />,
-        keywords: "dsa problems competitive",
-        action: () =>
-          window.open(
-            "https://leetcode.com/u/Zephyrex_21/",
+            profile.linkedin,
             "_blank",
             "noopener,noreferrer",
           ),
@@ -149,7 +131,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
         keywords: "contact mail gmail",
         keepOpen: true,
         action: () => {
-          navigator.clipboard.writeText("shekharsaurabhraj@gmail.com");
+          navigator.clipboard.writeText(profile.email);
           setCopied(true);
           window.setTimeout(() => {
             setCopied(false);
@@ -165,8 +147,8 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
         keywords: "cv pdf download",
         action: () => {
           const a = document.createElement("a");
-          a.href = "/assets/resume.pdf";
-          a.download = "Saurabh_Raj_Shekhar_Resume.pdf";
+          a.href = profile.resume;
+          a.download = profile.resumeFilename;
           a.click();
         },
       },
