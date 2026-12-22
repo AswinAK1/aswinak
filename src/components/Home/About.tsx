@@ -1,291 +1,99 @@
-"use client";
-
-import { useState, useRef, memo } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { Plus } from "lucide-react";
-import {
-  staggerContainer,
-  staggerContainerSlow,
-  fadeUp,
-  EASE_PREMIUM,
-} from "../../utils/animations";
-import { journeyItem } from "../../utils/constants";
-import { useMediaQuery } from "../../utils/useMediaQuery";
-import SplitText from "../SplitText";
-
-/* ===================== DATA ===================== */
-
-const dsaPlatforms = [
-  { name: "LeetCode", solved: 85, href: "https://leetcode.com/u/Zephyrex_21/" },
-  { name: "Code360", solved: 132, href: "https://www.naukri.com/code360/profile/Zephyrex" },
-  { name: "GeeksforGeeks", solved: 18, href: "https://www.geeksforgeeks.org/profile/shekharsagbw7" },
-];
-
-// Grounded in actual repo history from github.com/Zephyrex21
-const journeyItems: journeyItem[] = [
+const experience = [
   {
-    period: "Aug 2025",
-    title: "First Portfolio & Web Foundations",
-    details:
-      "Built my first portfolio and small UI experiments while learning React fundamentals — the starting point for everything after.",
+    role: "Full Stack Developer",
+    company: "Luzid Craft Business Solutions LLP",
+    period: "Dec 2024 – Present",
+    highlights: [
+      "Build full-stack applications with React, Next.js, NestJS, Node.js, and TypeScript.",
+      "Design REST APIs, manage MongoDB databases, and implement multi-tenant architecture for SaaS applications.",
+      "Develop CRM modules for lead management, sales pipelines, reporting, and workflow automation.",
+      "Integrate third-party services, real-time features with Socket.IO, and AI features with OpenAI APIs.",
+      "Manage production deployments on AWS EC2 and S3 with Nginx, PM2, and SSL configuration.",
+    ],
   },
   {
-    period: "Oct – Nov 2025",
-    title: "Data Structures, Made Visual",
-    details:
-      "Built a CPU scheduling simulator and a red-black tree visualizer to internalize DSA by watching the algorithms run, not just reading pseudocode.",
-  },
-  {
-    period: "Apr 2026",
-    title: "Theory of Computation, Visualized",
-    details:
-      "Shipped interactive explainers for automata theory, CFG/Earley parsing, and CSP backtracking (Sudoku, N-Queens, graph coloring) alongside a quantum computing walkthrough.",
-  },
-  {
-    period: "May – Jun 2026",
-    title: "MERN Stack, For Real",
-    details:
-      "Rebuilt MERN fundamentals from scratch with JWT auth and Express/Mongoose starters, then shipped full products: a botanical sanctuary app, token-based file sharing, an OSS discovery tool, and an ISRO Bharatiya Antariksh Hackathon 2026 submission.",
-  },
-  {
-    period: "Jul 2026",
-    title: "Into AI & Agentic Systems",
-    details:
-      "Moved from full-stack apps into LLM-powered tools — a RAG context-engineering toolkit with a full production hardening pass, an agentic RAG assistant with verifiable citations, an in-browser data analyst agent, and a Grad-CAM interpretability studio.",
-  },
-  {
-    period: "Aug 2026 — Now",
-    title: "Agents and Full-Stack, in Parallel",
-    details:
-      "Currently building a multimodal AI agent with wake-word detection, autonomous coding tools, and persistent memory — alongside a full MERN platform for my own class section, with three-role auth, Docker + CI, and 40+ tests. Two different kinds of production-grade, at the same time.",
+    role: "Full Stack Intern",
+    company: "LevelX",
+    period: "Jan 2024 – Nov 2024",
+    highlights: [
+      "Built responsive applications with React, Node.js, Express.js, and MongoDB.",
+      "Developed authenticated REST APIs and database operations for e-commerce, food delivery, video playback, and real-time chat projects.",
+      "Integrated third-party APIs, file uploads with Multer, and OTP-based authentication.",
+      "Collaborated with the development team to debug issues, test features, and deliver project requirements.",
+    ],
   },
 ];
 
-const certifications = [
-  { name: "AWS — Fundamentals of ML & AI", date: "Nov 2025" },
-  { name: "AWS — Designing Blockchain Solutions", date: "Nov 2025" },
-  { name: "NPTEL — Soft Skills & Personality Development", date: "Aug–Nov 2025" },
+const education = [
+  {
+    degree: "MBA, Marketing Management",
+    institution: "IGNOU",
+    period: "Jan 2023 – Present",
+  },
+  {
+    degree: "Bachelor of Business Administration (BBA)",
+    institution: "MES Arts and Science College, Chathamangalam",
+    period: "Jan 2019 – Jan 2022",
+  },
 ];
 
-/* ===================== COMPONENT ===================== */
+const languages = ["Malayalam (native)", "English (fluent)", "Hindi (B2)"];
 
-const About = () => {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const journeyRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: journeyRef,
-    offset: ["start 0.8", "end 0.65"],
-  });
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
-  const isDesktop = useMediaQuery("(min-width: 1024px)");
-
-  const toggleItem = (idx: number) => {
-    setActiveIndex((prev) => (prev === idx ? null : idx));
-  };
-
+export default function About() {
   return (
-    <section id="about" className="py-8 lg:py-16 scroll-mt-14">
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.05 }}
-        className="max-w-6xl mx-auto px-4 sm:px-6"
-      >
-        {/* TITLE */}
-        <h2 className="font-funnel font-extrabold text-[clamp(3.5rem,9vw,7rem)] leading-[1.02] tracking-tight max-w-4xl">
-          <SplitText as="span">About Me</SplitText>
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-24">
+      <section id="about" aria-labelledby="about-heading" className="scroll-mt-24">
+        <h2 id="about-heading" className="font-funnel text-[clamp(3.3rem,8vw,6rem)] font-black leading-none tracking-tight">
+          About
         </h2>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          I’m a full-stack developer based in Calicut, Kerala. I build secure,
+          scalable web applications across CRM, cybersecurity, matrimony,
+          medical AI, and custom software. My work spans frontend development,
+          API design, debugging, workflow automation, and cloud deployment.
+        </p>
+      </section>
 
-        {/* DESCRIPTION */}
-        <motion.p
-          variants={fadeUp}
-          className="mt-6 md:mt-8 max-w-3xl text-base sm:text-xl leading-[1.9] text-muted-foreground"
-        >
-          I'm a 3rd-year CSE (Data Science) student at NSUT Delhi who learns
-          by shipping, not by watching tutorials. This past year that's meant
-          full MERN platforms with real auth and test coverage, an ISRO
-          hackathon submission, and — most recently — a shift into agentic
-          AI: RAG pipelines with verifiable citations, an in-browser data
-          analyst agent, and vision-model interpretability tooling.
-          <br />
-          <br />
-          Underneath all of it is 235+ solved DSA problems across LeetCode,
-          Code360, and GeeksforGeeks. Competitive programming isn't a
-          separate hobby from the software — it's the other half of how I
-          think about writing it.
-        </motion.p>
-
-        {/* DSA PRACTICE */}
-        <motion.div variants={fadeUp} className="mt-8 md:mt-10">
-          <p className="mb-3 text-xs sm:text-sm tracking-[0.35em] uppercase text-muted-foreground/70">
-            DSA Practice
-          </p>
-          <div className="flex flex-wrap gap-3">
-            {dsaPlatforms.map((platform) => (
-              <a
-                key={platform.name}
-                href={platform.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-full border border-border text-xs sm:text-sm text-muted-foreground hover:border-foreground/40 hover:text-foreground transition-colors"
-              >
-                {platform.name}{" "}
-                <span className="text-foreground/40">
-                  · {platform.solved} solved
-                </span>
-              </a>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* CERTIFICATIONS */}
-        <motion.div
-          variants={fadeUp}
-          className="mt-6 md:mt-8 flex flex-wrap gap-3"
-        >
-          {certifications.map((cert) => (
-            <span
-              key={cert.name}
-              className="px-4 py-2 rounded-full border border-border text-xs sm:text-sm text-muted-foreground"
-            >
-              {cert.name}{" "}
-              <span className="text-foreground/40">· {cert.date}</span>
-            </span>
+      <section id="experience" aria-labelledby="experience-heading" className="mt-14 scroll-mt-24 lg:mt-20">
+        <h2 id="experience-heading" className="font-funnel text-3xl font-bold tracking-tight sm:text-4xl">
+          Professional experience
+        </h2>
+        <div className="mt-6 divide-y divide-border border-y border-border">
+          {experience.map(({ role, company, period, highlights }) => (
+            <article key={company} className="grid gap-3 py-6 sm:grid-cols-[10rem_1fr] sm:gap-8">
+              <p className="text-sm text-muted-foreground sm:pt-1">{period}</p>
+              <div>
+                <h3 className="font-funnel text-xl font-bold">{role}</h3>
+                <p className="mt-1 font-medium text-muted-foreground">{company}</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+                  {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                </ul>
+              </div>
+            </article>
           ))}
-        </motion.div>
+        </div>
+      </section>
 
-        {/* JOURNEY */}
-        <motion.div variants={staggerContainerSlow} className="mt-12 lg:mt-24">
-          <motion.p
-            variants={fadeUp}
-            className="mb-10 text-xs sm:text-sm tracking-[0.35em] uppercase text-muted-foreground"
-          >
-            Journey
-          </motion.p>
-
-          <div ref={journeyRef} className="relative">
-            {/* Track — always visible, faint */}
-            <div className="hidden lg:block absolute left-[9.25rem] top-2 bottom-2 w-px bg-border" />
-            {/* Fill — draws in as the section scrolls through view */}
-            <motion.div
-              className="hidden lg:block absolute left-[9.25rem] top-2 w-px bg-foreground"
-              style={{ height: lineHeight }}
-            />
-
-            <div className="space-y-10 md:space-y-14 lg:space-y-20">
-              {journeyItems.map((item, idx) => {
-              const isActive = activeIndex === idx;
-
-              return (
-                <motion.div
-                  key={idx}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="show"
-                  viewport={{ once: true, amount: 0.4 }}
-                  onHoverStart={() => isDesktop && setActiveIndex(idx)}
-                  onHoverEnd={() => isDesktop && setActiveIndex(null)}
-                  className="relative"
-                >
-                  {/* HEADER */}
-                  <motion.div
-                    onClick={() => !isDesktop && toggleItem(idx)}
-                    whileHover={isDesktop ? { scale: 1.015 } : undefined}
-                    transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                    className="cursor-pointer py-2 sm:py-3 lg:py-4"
-                  >
-                    {/* MOBILE */}
-                    <div className="lg:hidden space-y-2">
-                      <span className="font-funnel text-sm sm:text-base text-muted-foreground mb-2">
-                        {item.period}
-                      </span>
-
-                      <div className="flex items-center justify-between gap-6 mt-2">
-                        <h4 className="font-semibold text-xl sm:text-3xl leading-tight tracking-tight text-foreground">
-                          {item.title}
-                        </h4>
-
-                        <motion.span
-                          animate={{ rotate: isActive ? 45 : 0 }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 360,
-                            damping: 22,
-                          }}
-                          className="text-muted-foreground shrink-0"
-                        >
-                          <Plus size={24} />
-                        </motion.span>
-                      </div>
-                    </div>
-
-                    {/* DESKTOP */}
-                    <div className="hidden lg:flex items-center justify-between gap-10">
-                      <div className="flex items-center gap-10">
-                        <span className="font-mono text-sm text-muted-foreground w-32 shrink-0">
-                          {item.period}
-                        </span>
-
-                        <h4 className="font-semibold text-[clamp(1.9rem,3vw,2.5rem)] leading-tight tracking-tight text-foreground max-w-3xl">
-                          {item.title}
-                        </h4>
-                      </div>
-
-                      <motion.span
-                        animate={{ rotate: isActive ? 45 : 0 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 360,
-                          damping: 22,
-                        }}
-                        className="text-muted-foreground shrink-0"
-                      >
-                        <Plus size={26} />
-                      </motion.span>
-                    </div>
-                  </motion.div>
-
-                  {/* DETAILS */}
-                  <AnimatePresence initial={false}>
-                    {isActive && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{
-                          height: "auto",
-                          opacity: 1,
-                          transition: {
-                            height: { duration: 0.5, ease: EASE_PREMIUM },
-                            opacity: { duration: 0.3, delay: 0.1 },
-                          },
-                        }}
-                        exit={{
-                          height: 0,
-                          opacity: 0,
-                          transition: { duration: 0.3 },
-                        }}
-                        className="overflow-hidden"
-                      >
-                        <p className="mt-3 max-w-3xl text-muted-foreground text-base sm:text-lg leading-[1.85] lg:pl-[10.5rem]">
-                          {item.details}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  {/* LINE */}
-                  <div className="mt-4 lg:mt-8 h-px bg-border" />
-                </motion.div>
-              );
-            })}
-            </div>
-          </div>
-        </motion.div>
-      </motion.div>
-    </section>
+      <div className="mt-12 grid gap-10 md:grid-cols-[2fr_1fr] lg:mt-16">
+        <section aria-labelledby="education-heading">
+          <h2 id="education-heading" className="font-funnel text-3xl font-bold tracking-tight">Education</h2>
+          <ul className="mt-4 space-y-5">
+            {education.map(({ degree, institution, period }) => (
+              <li key={degree}>
+                <h3 className="font-semibold">{degree}</h3>
+                <p className="text-muted-foreground">{institution}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{period}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="languages-heading">
+          <h2 id="languages-heading" className="font-funnel text-3xl font-bold tracking-tight">Languages</h2>
+          <ul className="mt-4 space-y-2 text-muted-foreground">
+            {languages.map((language) => <li key={language}>{language}</li>)}
+          </ul>
+        </section>
+      </div>
+    </div>
   );
-};
-
-export default memo(About);
+}
