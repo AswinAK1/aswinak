@@ -29,7 +29,7 @@ const PageLoader: React.FC = () => {
       <div className="relative h-full w-full flex flex-col items-center justify-center gap-8">
         <div className="flex flex-col items-center gap-3">
           <p className="font-funnel text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold tracking-tight">
-            Saurabh Raj Shekhar
+            Aswin AK
           </p>
           <p className="font-jost text-[11px] tracking-[0.45em] uppercase text-muted-foreground">
             Full-Stack &amp; AI/ML Developer
