@@ -8,34 +8,33 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "../index.css";
+import { profile } from "../utils/profile";
 
-const siteUrl = "https://saurabhdev-xi.vercel.app/";
-const name = "Saurabh Raj Shekhar";
-const title = `${name} — Full Stack & AI/ML Developer`;
-const description = "CSE (Data Science) student at NSUT Delhi. Full-stack MERN developer building AI/ML tools, agentic systems, and algorithm visualizers.";
+const siteUrl = process.env.SITE_URL;
+const title = `${profile.name} | ${profile.title}`;
 const socialImage = "/og-image.png";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title,
-  description: `${name} — ${description}`,
-  authors: [{ name }],
-  keywords: [name, "full stack developer", "MERN stack developer", "AI ML developer", "NSUT Delhi", "React developer", "portfolio"],
+  description: profile.description,
+  authors: [{ name: profile.name }],
+  alternates: siteUrl ? { canonical: "/" } : undefined,
   icons: { icon: "/favicon.png", apple: "/favicon.png" },
   openGraph: {
     type: "website",
     url: siteUrl,
     title,
-    description,
-    siteName: name,
-    locale: "en_US",
-    images: [{ url: socialImage, width: 1200, height: 630 }],
+    description: profile.description,
+    siteName: profile.name,
+    locale: "en_IN",
+    images: siteUrl ? [{ url: socialImage, width: 1200, height: 630, alt: profile.name }] : undefined,
   },
   twitter: {
-    card: "summary_large_image",
+    card: siteUrl ? "summary_large_image" : "summary",
     title,
-    description,
-    images: [socialImage],
+    description: profile.description,
+    images: siteUrl ? [socialImage] : undefined,
   },
 };
 
