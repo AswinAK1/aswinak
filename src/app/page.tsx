@@ -18,7 +18,7 @@ const person = {
   image: siteUrl ? new URL(profile.portrait, siteUrl).href : undefined,
   jobTitle: profile.title,
   description: profile.description,
-  sameAs: [profile.linkedin, profile.github],
+  sameAs: [profile.linkedin, profile.github, profile.instagram],
   worksFor: {
     "@type": "Organization",
     name: "Luzid Craft Business Solutions LLP",
