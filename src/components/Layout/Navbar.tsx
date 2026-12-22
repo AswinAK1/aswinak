@@ -1,6 +1,6 @@
 import { profile } from "../../utils/profile";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Github, Linkedin, Mail, Moon, Sun, Command } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail, Moon, Sun, Command } from "lucide-react";
 import { SocialLink, Theme } from "../../utils/constants";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { EASE_PREMIUM } from "../../utils/animations";
@@ -152,6 +152,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
   const socials: SocialLink[] = [
     { href: profile.github, icon: <Github />, label: "GitHub" },
     { href: profile.linkedin, icon: <Linkedin />, label: "LinkedIn" },
+    { href: profile.instagram, icon: <Instagram />, label: "Instagram" },
     { href: `mailto:${profile.email}`, icon: <Mail />, label: "Email" },
   ];
 
