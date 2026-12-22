@@ -15,6 +15,7 @@ export function printConsoleEasterEgg() {
     "",
     `LinkedIn  -> ${profile.linkedin}`,
     `GitHub    -> ${profile.github}`,
+    `Instagram -> ${profile.instagram}`,
     `Email     -> ${profile.email}`,
     "",
   ];
