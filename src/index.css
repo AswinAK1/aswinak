@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-ml: 400px;
+  --breakpoint-xsm: 550px;
+
+  --color-background: var(--t-bg);
+  --color-foreground: var(--t-fg);
+  --color-muted-foreground: var(--t-muted);
+  --color-border: var(--t-border);
+
+  --font-jost: 'Jost', 'system-ui', 'serif';
+  --font-funnel: 'Funnel Sans', 'system-ui', 'serif';
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ===================== THEME TOKENS =====================
+   Light is the Wolfpixel-original cream/near-black palette.
+   Dark is the same monochrome system inverted — no accent
+   color introduced, staying true to the "less, but better"
+   editorial brief. */
+:root {
+  --t-bg: rgba(246, 245, 242, 1);
+  --t-fg: rgba(24, 24, 24, 1);
+  --t-muted: rgba(46, 45, 45, 0.72);
+  --t-border: rgba(20, 20, 20, 0.14);
+  --t-card: rgba(255, 255, 255, 0.6);
+  --t-scroll-thumb: rgba(20, 20, 20, 0.25);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --t-bg: rgba(13, 13, 13, 1);
+  --t-fg: rgba(240, 240, 238, 1);
+  --t-muted: rgba(230, 230, 225, 0.62);
+  --t-border: rgba(255, 255, 255, 0.14);
+  --t-card: rgba(255, 255, 255, 0.04);
+  --t-scroll-thumb: rgba(255, 255, 255, 0.25);
+  color-scheme: dark;
+}
+
+/* Note: no `scroll-behavior: smooth` here on purpose — Lenis (see
+   utils/smoothScroll.ts) drives every programmatic scroll (nav links,
+   back-to-top) in JS. CSS smooth-scroll fights it: Lenis nudges
+   `window.scrollY` every animation frame, and the browser tried to
+   smooth-animate *each of those* nudges too, so the two fought each
+   other and the result was stuttery instead of one clean motion. */
+
+/* ===================== THEME TOGGLE TRANSITION ===================== */
+/* Applied for a brief window right when the theme flips. Lets every
+   element smoothly interpolate its own colors in place — no overlay,
+   no page snapshot, no flash. Scoped to this class (rather than a
+   permanent global rule) so it never fights the faster, purpose-built
+   hover transitions already defined throughout the site the rest of
+   the time. */
+.theme-transitioning,
+.theme-transitioning * {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    fill 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+body {
+  @apply bg-background text-foreground;
+  font-family: "Jost", system-ui, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--t-fg);
+  color: var(--t-bg);
+}
+
+/* Keyboard-focus ring, on-brand instead of the browser default (usually
+   blue) — only shows for keyboard/assistive-tech navigation, never on
+   mouse click, so it doesn't add visual noise to normal interaction. */
+:focus-visible {
+  outline: 2px solid var(--t-fg);
+  outline-offset: 3px;
+  transition: outline-offset 0.15s ease;
+}
+
+/* Soft shadow bloom on primary (solid) CTA buttons — adds a touch of
+   physical depth on hover instead of just the opacity/scale change. */
+.btn-glow {
+  transition:
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-glow:hover {
+  box-shadow: 0 10px 32px -8px color-mix(in srgb, var(--color-foreground) 45%, transparent);
+}
+
+/* ===================== FILM GRAIN ===================== */
+/* Very subtle static noise texture over the whole page — fits the
+   monochrome editorial look. Pure CSS, no image asset, no animation,
+   negligible performance cost. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 997;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+[data-theme="dark"] body::after {
+  opacity: 0.05;
+  mix-blend-mode: soft-light;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--t-scroll-thumb);
+  border-radius: 999px;
+}
+
+/* ===================== TOOLKIT ROW INTERACTIONS ===================== */
+.tool-row-tilt {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tool-spotlight {
+  background: radial-gradient(
+    480px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in srgb, var(--color-background) 14%, transparent),
+    transparent 65%
+  );
+}
+
+/* Same idea, tuned for cards sitting on the normal (light) page
+   background rather than an inverted dark panel. */
+.card-spotlight {
+  background: radial-gradient(
+    280px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in srgb, var(--color-foreground) 6%, transparent),
+    transparent 70%
+  );
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  margin-left: 2px;
+  background: currentColor;
+  animation: blinkCursor 0.9s step-end infinite;
+}
+
+@keyframes blinkCursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-row-tilt {
+    transition: none;
+  }
+  .typewriter-cursor {
+    animation: none;
+  }
+}
