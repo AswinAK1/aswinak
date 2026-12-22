@@ -1,3 +1,5 @@
+import { profile } from "./profile";
+
 /**
  * Prints a small styled banner to the browser console. Purely a fun
  * touch for the developers/recruiters who actually pop devtools open —
@@ -11,9 +13,9 @@ export function printConsoleEasterEgg() {
     "Since you're here digging around in devtools —",
     "I'm always up for interesting conversations.",
     "",
-    "GitHub    -> github.com/Zephyrex21",
-    "LinkedIn  -> linkedin.com/in/saurabh-raj-shekhar-8a92b73b0",
-    "Email     -> shekharsaurabhraj@gmail.com",
+    `LinkedIn  -> ${profile.linkedin}`,
+    `GitHub    -> ${profile.github}`,
+    `Email     -> ${profile.email}`,
     "",
   ];
 
