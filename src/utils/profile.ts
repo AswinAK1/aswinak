@@ -9,6 +9,7 @@ export const profile = {
   phoneHref: `tel:+${phoneNumber}`,
   whatsapp: `https://wa.me/${phoneNumber}`,
   github: "https://github.com/AswinAK1",
+  instagram: "https://www.instagram.com/code.with.aswin/",
   linkedin: "https://www.linkedin.com/in/aswinak1212/",
   resume: "/assets/resume.pdf",
   resumeFilename: "Aswin_AK_Resume.pdf",
