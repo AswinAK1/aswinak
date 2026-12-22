@@ -1,5 +1,5 @@
 /**
- * Contact form endpoint — runs on the Next.js server, never in the
+ * Email contact endpoint — runs on the Next.js server, never in the
  * browser. The Resend API key has to stay a secret (unlike EmailJS's
  * public-key model, which was designed to be safe to ship to the
  * client), so this exists specifically to keep it there.
@@ -22,9 +22,7 @@
  * records, takes a few minutes to propagate) and set
  * CONTACT_FROM_EMAIL to something like `contact@yourdomain.com`.
  *
- * Until RESEND_API_KEY / CONTACT_TO_EMAIL are set, this returns 503
- * and the form shows the same "not wired up yet" message it always
- * has — nothing breaks if it's left unconfigured.
+ * Returns 503 until RESEND_API_KEY and CONTACT_TO_EMAIL are set.
  */
 
 /**
