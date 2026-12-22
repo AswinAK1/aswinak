@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useEffect } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeUp } from "../utils/animations";
 
@@ -56,14 +59,12 @@ const Error404: React.FC = () => {
           >
             ← Return to previous page
           </button>
-          <button
-            onClick={() => {
-              window.location.href = "/";
-            }}
+          <Link
+            href="/"
             className="px-10 py-4 bg-foreground text-background rounded-full hover:opacity-90 transition hover:cursor-pointer hover:scale-95 btn-glow"
           >
             Go home
-          </button>
+          </Link>
         </motion.div>
 
         {/* Ambient system hint */}

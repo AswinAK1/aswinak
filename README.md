@@ -1,60 +1,47 @@
 # Saurabh Raj Shekhar — Portfolio
 
-Built in the Wolfpixel design system (React + Vite + Tailwind v4, Framer
-Motion + GSAP), rebuilt with real content, live data, and a full set of
-custom interactions.
+A Next.js App Router portfolio built with the Wolfpixel design system,
+Tailwind CSS v4, Framer Motion, and GSAP.
 
 ## Run locally
 
+Use Node.js 20.9 or later.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Build for production
+Open http://localhost:3000.
+
+## Build and deploy
 
 ```bash
-npm run build   # outputs to dist/
-npm run start   # preview the production build locally
+npm run lint
+npm run build
+npm start
 ```
 
-## Deploy
+The production build is generated in `.next/`. On Vercel, select the
+Next.js framework preset and use its default build and output settings.
 
-Ready for Vercel out of the box (`vercel.json` included for SPA routing).
-Push to a GitHub repo and import it in Vercel, or run `vercel` from this
-folder with the Vercel CLI.
+## Contact form
 
-## Setup checklist before going live
+Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and
+`CONTACT_TO_EMAIL`. For production delivery, set `CONTACT_FROM_EMAIL`
+to an address on a domain verified in Resend. Add the same values to
+your deployment environment. The form falls back to direct email when
+delivery is unconfigured.
 
-- **Contact form (EmailJS)** — `src/utils/emailConfig.ts` has three
-  placeholder values. Sign up free at emailjs.com (~3 min), connect an
-  email service, create a template with `{{from_name}}` / `{{from_email}}`
-  / `{{message}}` variables, and drop your Service ID / Template ID /
-  Public Key into that file. Until then the form shows a friendly
-  "not wired up yet" message and points people at the email card instead
-  — nothing breaks if you skip this.
-- **Domain in meta tags** — `index.html`, `public/robots.txt`, and
-  `public/sitemap.xml` currently point at `saurabhdev-xi.vercel.app`.
-  Update those if you deploy to a different URL, so social share
-  previews (OG image) and search engines resolve correctly.
+## Portfolio content
 
-## Notes
-
-- Theme toggle lives in the navbar (desktop) / mobile menu pill. Preference
-  is saved to `localStorage`. The transition is a native CSS color
-  cross-fade (no page snapshot, no overlay) — see `App.tsx`.
-- Project data lives in `src/pages/Home.tsx` — edit `flagshipProjects` and
-  `moreProjects` there to add/remove/reorder projects.
-- Real screenshots are in `public/screenshots/` (dark + light variants).
-  Projects without a captured screenshot fall back to a generated gradient
-  card automatically — drop a `-dark.webp` / `-light.webp` pair in and wire
-  it into the `image` field on that project to upgrade it.
-- Resume: `public/assets/resume.pdf`. Photo: `public/assets/photo-cutout.png`.
-- GitHub repo count in the hero and Contact section is fetched live from
-  the GitHub API on load (`src/utils/useGithubStats.ts`), cached per
-  session, with a static fallback if the request fails.
-- Command palette: `Cmd/Ctrl+K` anywhere on the site, or the `⌘K` button
-  in the navbar. Navigate sections, open socials, copy email, download
-  résumé, toggle theme — all from the keyboard.
-- OG image (`public/og-image.png`) is a static rendered PNG — regenerate
-  it manually if you update your name/role/stats significantly.
+- Edit `flagshipProjects` and `moreProjects` in `src/app/page.tsx`.
+- Keep dark and light project screenshots in `public/screenshots/`. A
+  project without screenshots uses its configured gradient.
+- Replace the résumé at `public/assets/resume.pdf` and the portrait at
+  `public/assets/photo-cutout.webp`.
+- When changing the deployed domain, update the homepage structured data,
+  `src/app/layout.tsx`, `public/robots.txt`, and `public/sitemap.xml`.
+  The social preview image is `public/og-image.png`.
+- The theme toggle stores the visitor's preference in local storage.
+  Open the command palette with Cmd/Ctrl+K or the navbar shortcut.

@@ -78,7 +78,7 @@ const SECTION_IDS = ["home", "projects", "tools", "skills", "about", "contact"];
 
 const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
   const [scrolled, setScrolled] = useState<boolean>(false);
-  const [windowWidth, setWindowWidth] = useState<number>(window.innerWidth);
+  const [windowWidth, setWindowWidth] = useState<number>(0);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>("home");
 
@@ -101,62 +101,33 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
       { rootMargin: "-20% 0px -70% 0px", threshold: 0 },
     );
 
-    // Most of these sections (Skills, Tools, About, Contact) are
-    // React.lazy() + Suspense — their DOM nodes don't exist yet at the
-    // instant this effect first runs, only Hero and Projects (eager) do.
-    // A single getElementById pass here would silently miss every lazy
-    // section forever, leaving the nav indicator stuck on whichever one
-    // happened to already be mounted. This tracks what's been found so
-    // far and keeps checking as the DOM changes, picking up each section
-    // the moment its chunk actually loads and renders — then stops
-    // watching once all of them have been found.
-    const observedIds = new Set<string>();
+    for (const id of SECTION_IDS) {
+      const section = document.getElementById(id);
+      if (section) intersectionObserver.observe(section);
+    }
 
-    const observeNewlyMountedSections = () => {
-      for (const id of SECTION_IDS) {
-        if (observedIds.has(id)) continue;
-        const el = document.getElementById(id);
-        if (el) {
-          observedIds.add(id);
-          intersectionObserver.observe(el);
-        }
-      }
-      if (observedIds.size === SECTION_IDS.length) {
-        mutationObserver.disconnect();
-      }
-    };
-
-    const mutationObserver = new MutationObserver(observeNewlyMountedSections);
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
-
-    observeNewlyMountedSections(); // catch whatever's already mounted immediately
-
-    return () => {
-      intersectionObserver.disconnect();
-      mutationObserver.disconnect();
-    };
+    return () => intersectionObserver.disconnect();
   }, []);
 
   useEffect(() => {
-    let ticking = false;
+    let frame: number | undefined;
 
     const update = () => {
       setScrolled(window.scrollY > 20);
       setWindowWidth(window.innerWidth);
-      ticking = false;
+      frame = undefined;
     };
 
     const onScrollOrResize = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
+      if (frame === undefined) frame = requestAnimationFrame(update);
     };
 
+    update();
     window.addEventListener("scroll", onScrollOrResize, { passive: true });
     window.addEventListener("resize", onScrollOrResize);
 
     return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
     };

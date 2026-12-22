@@ -1,8 +1,8 @@
+"use client";
+
 import React, { memo } from "react";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, Code2 } from "lucide-react";
-import YourImg from "/assets/photo-cutout.webp";
-import CVPDF from "/assets/resume.pdf";
 import { SocialLink } from "../../utils/constants";
 import { scrollToTarget } from "../../utils/smoothScroll";
 import CountUp from "../CountUp";
@@ -153,7 +153,7 @@ const Hero: React.FC = () => {
               <motion.a
                 whileHover={hoverScale}
                 whileTap={{ scale: 0.98 }}
-                href={CVPDF}
+                href="/assets/resume.pdf"
                 download
                 className="px-10 py-4 border border-border rounded-full hover:bg-foreground/5 transition text-center"
               >
@@ -217,7 +217,7 @@ const Hero: React.FC = () => {
               />
 
               <img
-                src={YourImg}
+                src="/assets/photo-cutout.webp"
                 alt="Saurabh Raj Shekhar"
                 loading="eager"
                 fetchPriority="high"

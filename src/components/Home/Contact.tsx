@@ -1,3 +1,5 @@
+"use client";
+
 import { memo } from "react";
 import { Mail, Linkedin, Github, Code2, ArrowUpRight } from "lucide-react";
 import React from "react";

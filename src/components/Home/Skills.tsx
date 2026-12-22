@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef, memo } from "react";
 import {
   motion,
@@ -26,12 +28,13 @@ import {
   Network,
   TrendingUp,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { EASE_PREMIUM } from "../../utils/animations";
 import SplitText from "../SplitText";
 
 export interface TechStackItem {
   name: string;
-  icon: React.ReactNode;
+  icon: LucideIcon;
 }
 
 interface TechCategory {
@@ -49,49 +52,49 @@ const techCategories: TechCategory[] = [
   {
     label: "Languages",
     items: [
-      { name: "JavaScript", icon: <Code /> },
-      { name: "TypeScript", icon: <Braces /> },
-      { name: "Python", icon: <Code /> },
-      { name: "C++", icon: <Cpu /> },
+      { name: "JavaScript", icon: Code },
+      { name: "TypeScript", icon: Braces },
+      { name: "Python", icon: Code },
+      { name: "C++", icon: Cpu },
     ],
   },
   {
     label: "Frontend & Motion",
     items: [
-      { name: "React", icon: <Layers /> },
-      { name: "Tailwind CSS", icon: <Wind /> },
-      { name: "Framer Motion", icon: <Sparkles /> },
-      { name: "GSAP", icon: <Zap /> },
+      { name: "React", icon: Layers },
+      { name: "Tailwind CSS", icon: Wind },
+      { name: "Framer Motion", icon: Sparkles },
+      { name: "GSAP", icon: Zap },
     ],
   },
   {
     label: "Backend & Data",
     items: [
-      { name: "Node.js", icon: <Server /> },
-      { name: "Express.js", icon: <Server /> },
-      { name: "FastAPI", icon: <Zap /> },
-      { name: "MongoDB", icon: <Database /> },
-      { name: "Supabase", icon: <Database /> },
-      { name: "Redis", icon: <Database /> },
+      { name: "Node.js", icon: Server },
+      { name: "Express.js", icon: Server },
+      { name: "FastAPI", icon: Zap },
+      { name: "MongoDB", icon: Database },
+      { name: "Supabase", icon: Database },
+      { name: "Redis", icon: Database },
     ],
   },
   {
     label: "AI & ML",
     items: [
-      { name: "Gemini", icon: <Bot /> },
-      { name: "Groq", icon: <Gauge /> },
-      { name: "Pinecone", icon: <Network /> },
-      { name: "XGBoost", icon: <TrendingUp /> },
+      { name: "Gemini", icon: Bot },
+      { name: "Groq", icon: Gauge },
+      { name: "Pinecone", icon: Network },
+      { name: "XGBoost", icon: TrendingUp },
     ],
   },
   {
     label: "DevOps & Tooling",
     items: [
-      { name: "Docker", icon: <Box /> },
-      { name: "Git", icon: <GitBranch /> },
-      { name: "GitHub", icon: <Github /> },
-      { name: "Vercel", icon: <Cloud /> },
-      { name: "Render", icon: <Cloud /> },
+      { name: "Docker", icon: Box },
+      { name: "Git", icon: GitBranch },
+      { name: "GitHub", icon: Github },
+      { name: "Vercel", icon: Cloud },
+      { name: "Render", icon: Cloud },
     ],
   },
 ];
@@ -168,10 +171,7 @@ const TechPill: React.FC<{ tech: TechStackItem }> = ({ tech }) => {
       className="inline-flex items-center gap-2.5 rounded-full border border-border bg-foreground/[0.02] px-4 py-2.5 sm:px-5 sm:py-3 transition-colors duration-300 hover:border-foreground/40 hover:bg-foreground/[0.06] cursor-default [transform-style:preserve-3d]"
     >
       <span className="text-muted-foreground">
-        {React.cloneElement(tech.icon as React.ReactElement, {
-          size: 17,
-          strokeWidth: 1.75,
-        })}
+        <tech.icon size={17} strokeWidth={1.75} />
       </span>
       <span className="text-sm sm:text-base font-medium tracking-tight whitespace-nowrap">
         {tech.name}
@@ -229,10 +229,7 @@ const TechTicker: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-full border border-border/60 px-4 py-2 flex-shrink-0"
           >
             <span className="text-muted-foreground/70">
-              {React.cloneElement(tech.icon as React.ReactElement, {
-                size: 15,
-                strokeWidth: 1.75,
-              })}
+              <tech.icon size={15} strokeWidth={1.75} />
             </span>
             <span className="text-sm text-muted-foreground/70 whitespace-nowrap">
               {tech.name}

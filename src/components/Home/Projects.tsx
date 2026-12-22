@@ -1,10 +1,13 @@
-import React, { useEffect, useRef, useState, memo } from "react";
+"use client";
+
+import React, { useContext, useEffect, useRef, useState, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, ChevronDown, Github } from "lucide-react";
 import { projectItem, Theme } from "../../utils/constants";
 import { staggerContainer, fadeUp, EASE_PREMIUM } from "../../utils/animations";
 import { useMediaQuery } from "../../utils/useMediaQuery";
 import SplitText from "../SplitText";
+import { ThemeContext } from "../../utils/theme";
 
 /* ===================== ANIMATIONS ===================== */
 
@@ -107,10 +110,8 @@ const ProjectPreview: React.FC<{
 
 /* ===================== COMPONENT ===================== */
 
-const Projects: React.FC<{ projects: projectItem[]; theme: Theme }> = ({
-  projects,
-  theme,
-}) => {
+const Projects: React.FC<{ projects: projectItem[] }> = ({ projects }) => {
+  const theme = useContext(ThemeContext);
   const [hovered, setHovered] = useState<number | null>(null);
   const [expanded, setExpanded] = useState<number | null>(null);
 

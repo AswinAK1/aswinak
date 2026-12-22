@@ -1,23 +1,37 @@
-import { lazy, Suspense } from "react";
+import type { Metadata } from "next";
+import PortfolioShell from "../components/PortfolioShell";
 import Hero from "../components/Home/Hero";
 import Projects from "../components/Home/Projects";
-import { projectItem, miniProjectItem, Theme } from "../utils/constants";
+import MoreProjects from "../components/Home/MoreProjects";
+import DeveloperTools from "../components/Home/DeveloperTools";
+import Skills from "../components/Home/Skills";
+import About from "../components/Home/About";
+import Services from "../components/Home/Services";
+import Contact from "../components/Home/Contact";
+import type { projectItem, miniProjectItem } from "../utils/constants";
 
-// Below-the-fold sections are code-split — Hero and Projects (the
-// first thing anyone sees) load eagerly; everything the person only
-// reaches by scrolling loads in parallel right after, cutting initial
-// JS parse/execute time without the person ever noticing a loading
-// state in practice.
-const MoreProjects = lazy(() => import("../components/Home/MoreProjects"));
-const DeveloperTools = lazy(() => import("../components/Home/DeveloperTools"));
-const Skills = lazy(() => import("../components/Home/Skills"));
-const About = lazy(() => import("../components/Home/About"));
-const Services = lazy(() => import("../components/Home/Services"));
-const Contact = lazy(() => import("../components/Home/Contact"));
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
-// Minimal-height placeholder — prevents a jarring layout jump while a
-// chunk loads, without needing to hand-tune a skeleton per section.
-const SectionFallback = () => <div className="min-h-[50vh]" />;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Saurabh Raj Shekhar",
+  url: "https://saurabhdev-xi.vercel.app/",
+  image: "https://saurabhdev-xi.vercel.app/og-image.png",
+  jobTitle: "Full-Stack Developer",
+  description: "CSE (Data Science) student at NSUT Delhi building MERN applications and AI/ML systems.",
+  sameAs: [
+    "https://github.com/Zephyrex21",
+    "https://www.linkedin.com/in/saurabh-raj-shekhar-8a92b73b0/",
+    "https://leetcode.com/u/Zephyrex_21/",
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Netaji Subhas University of Technology, Delhi",
+  },
+};
 
 /* ===================== FLAGSHIP PROJECTS ===================== */
 /* Verified live at github.com/Zephyrex21 — descriptions, tech, and
@@ -156,31 +170,28 @@ const moreProjects: miniProjectItem[] = [
   },
 ];
 
-const Home: React.FC<{ theme: Theme }> = ({ theme }) => {
+export default function Home() {
   return (
-    <>
+    <PortfolioShell>
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/photo-cutout.webp"
+        media="(min-width: 640px)"
+        fetchPriority="high"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
+      />
       <Hero />
-      <Projects projects={flagshipProjects} theme={theme} />
-      <Suspense fallback={<SectionFallback />}>
-        <MoreProjects projects={moreProjects} />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <DeveloperTools />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <Skills />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <About />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <Services />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <Contact />
-      </Suspense>
-    </>
+      <Projects projects={flagshipProjects} />
+      <MoreProjects projects={moreProjects} />
+      <DeveloperTools />
+      <Skills />
+      <About />
+      <Services />
+      <Contact />
+    </PortfolioShell>
   );
-};
-
-export default Home;
+}

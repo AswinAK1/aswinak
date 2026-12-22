@@ -1,3 +1,5 @@
+"use client";
+
 import React, { memo, useRef, useState } from "react";
 import { motion, Variants } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";

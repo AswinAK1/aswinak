@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef, memo } from "react";
 import { motion } from "framer-motion";
 import { Code, Globe, Server, Brain, Workflow, Package } from "lucide-react";

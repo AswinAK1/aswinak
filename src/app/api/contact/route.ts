@@ -1,7 +1,5 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
-
 /**
- * Contact form endpoint — runs server-side on Vercel, never in the
+ * Contact form endpoint — runs on the Next.js server, never in the
  * browser. The Resend API key has to stay a secret (unlike EmailJS's
  * public-key model, which was designed to be safe to ship to the
  * client), so this exists specifically to keep it there.
@@ -102,21 +100,17 @@ function buildEmailHtml(name: string, email: string, message: string): string {
 `.trim();
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return res.status(405).json({ error: "method-not-allowed" });
-  }
-
+export async function POST(req: Request) {
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
   const TO_EMAIL = process.env.CONTACT_TO_EMAIL;
   const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
 
   if (!RESEND_API_KEY || !TO_EMAIL) {
-    return res.status(503).json({ error: "not-configured" });
+    return Response.json({ error: "not-configured" }, { status: 503 });
   }
 
-  const { name, email, message } = (req.body ?? {}) as {
+  const body: unknown = await req.json().catch(() => null);
+  const { name, email, message } = (body ?? {}) as {
     name?: unknown;
     email?: unknown;
     message?: unknown;
@@ -136,7 +130,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     message.trim().length < 8 ||
     message.length > 5000
   ) {
-    return res.status(400).json({ error: "invalid-input" });
+    return Response.json({ error: "invalid-input" }, { status: 400 });
   }
 
   try {
@@ -159,12 +153,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!resendRes.ok) {
       const body = await resendRes.text();
       console.error("Resend API error:", resendRes.status, body);
-      return res.status(502).json({ error: "send-failed" });
+      return Response.json({ error: "send-failed" }, { status: 502 });
     }
 
-    return res.status(200).json({ success: true });
+    return Response.json({ success: true }, { status: 200 });
   } catch (err) {
     console.error("Contact form error:", err);
-    return res.status(500).json({ error: "server-error" });
+    return Response.json({ error: "server-error" }, { status: 500 });
   }
 }
