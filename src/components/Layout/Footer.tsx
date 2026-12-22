@@ -1,7 +1,8 @@
 import React, { memo } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Code2, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { staggerContainer, fadeUp } from "../../utils/animations";
+import { profile } from "../../utils/profile";
 import SplitText from "../SplitText";
 
 /* ===================== COMPONENT ===================== */
@@ -47,9 +48,7 @@ const Footer: React.FC = () => {
             leading-relaxed
           "
         >
-          I'm Saurabh Raj Shekhar — a full-stack developer and CSE (Data
-          Science) student at NSUT Delhi. I build MERN applications, AI/ML
-          tools, and agentic systems, and I ship most of what I learn.
+          {profile.description}
         </motion.p>
 
         {/* LINKS */}
@@ -68,7 +67,7 @@ const Footer: React.FC = () => {
               Contact
             </h4>
             <a
-              href="mailto:shekharsaurabhraj@gmail.com"
+              href={`mailto:${profile.email}`}
               className="
                 flex items-center gap-2 md:gap-3
                 text-foreground/80
@@ -77,7 +76,7 @@ const Footer: React.FC = () => {
               "
             >
               <Mail className="w-4 h-4 shrink-0" />
-              shekharsaurabhraj@gmail.com
+              {profile.email}
             </a>
             <span
               className="
@@ -86,7 +85,7 @@ const Footer: React.FC = () => {
               "
             >
               <MapPin className="w-4 h-4 shrink-0" />
-              New Delhi, India
+              {profile.location}
             </span>
           </motion.div>
 
@@ -98,7 +97,7 @@ const Footer: React.FC = () => {
 
             <div className="flex flex-col gap-3 text-foreground/80">
               <a
-                href="https://github.com/Zephyrex21"
+                href={profile.github}
                 target="_blank"
                 className="flex items-center gap-3 hover:text-foreground transition-colors"
                 rel="noreferrer"
@@ -106,8 +105,9 @@ const Footer: React.FC = () => {
                 <Github className="w-4 h-4" /> GitHub
               </a>
 
+
               <a
-                href="https://www.linkedin.com/in/saurabh-raj-shekhar-8a92b73b0/"
+                href={profile.linkedin}
                 target="_blank"
                 className="flex items-center gap-3 hover:text-foreground transition-colors"
                 rel="noreferrer"
@@ -115,14 +115,6 @@ const Footer: React.FC = () => {
                 <Linkedin className="w-4 h-4" /> LinkedIn
               </a>
 
-              <a
-                href="https://leetcode.com/u/Zephyrex_21/"
-                target="_blank"
-                className="flex items-center gap-3 hover:text-foreground transition-colors"
-                rel="noreferrer"
-              >
-                <Code2 className="w-4 h-4" /> LeetCode
-              </a>
             </div>
           </motion.div>
 
@@ -140,12 +132,6 @@ const Footer: React.FC = () => {
                 Projects
               </a>
               <a
-                href="#tools"
-                className="hover:text-foreground transition-colors"
-              >
-                Toolbox
-              </a>
-              <a
                 href="#skills"
                 className="hover:text-foreground transition-colors"
               >
@@ -155,7 +141,10 @@ const Footer: React.FC = () => {
                 href="#about"
                 className="hover:text-foreground transition-colors"
               >
-                My Journey
+                About
+              </a>
+              <a href="#experience" className="hover:text-foreground transition-colors">
+                Experience
               </a>
               <a
                 href="#contact"
@@ -181,7 +170,7 @@ const Footer: React.FC = () => {
             text-muted-foreground font-funnel
           "
         >
-          <p>© {new Date().getFullYear()} Saurabh Raj Shekhar</p>
+          <p>© {new Date().getFullYear()} {profile.name}</p>
           <p>First, solve the problem. Then, write the code.</p>
         </motion.div>
       </motion.div>
