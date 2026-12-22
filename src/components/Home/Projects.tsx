@@ -202,8 +202,7 @@ const Projects: React.FC<{ projects: projectItem[] }> = ({ projects }) => {
           </h2>
 
           <p className="mt-8 max-w-2xl text-lg sm:text-xl text-muted-foreground leading-relaxed">
-            A curated selection of products, tools, and AI/ML systems I've
-            built — focused on real-world usability and engineering depth.
+            My work across CRM, cybersecurity, real-time communication, and client websites.
           </p>
         </motion.div>
 
@@ -264,7 +263,17 @@ const Projects: React.FC<{ projects: projectItem[] }> = ({ projects }) => {
                     {/* Title + Meta Pills */}
                     <div>
                       <h3 className="font-funnel text-[clamp(2rem,3vw,3rem)] font-bold leading-tight">
-                        {project.title}
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setExpanded(isExpanded ? null : idx);
+                          }}
+                          className="cursor-pointer text-left"
+                        >
+                          {project.title}
+                        </button>
                       </h3>
 
                       <div className="mt-3 flex gap-2">
@@ -354,45 +363,49 @@ const Projects: React.FC<{ projects: projectItem[] }> = ({ projects }) => {
                   {/* Live link + repo — both visible on the card itself,
                       no need to expand to find them */}
                   <div className="flex items-center gap-2 max-w-max sm:ml-auto">
-                    <a
-                      href={project.codeLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`${project.title} source code on GitHub`}
-                      className={`
-        rounded-full p-[9px]
-        border transition-colors
-        flex items-center justify-center
-        ${
-          isHovered
-            ? "border-background text-background"
-            : "border-border text-muted-foreground"
-        }
-      `}
-                    >
-                      <Github size={14} />
-                    </a>
+                    {project.codeLink && (
+                      <a
+                        href={project.codeLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`${project.title} source code on GitHub`}
+                        className={`
+          rounded-full p-[9px]
+          border transition-colors
+          flex items-center justify-center
+          ${
+            isHovered
+              ? "border-background text-background"
+              : "border-border text-muted-foreground"
+          }
+        `}
+                      >
+                        <Github size={14} />
+                      </a>
+                    )}
 
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className={`
-        rounded-full px-4 py-[7px]
-        text-[11px] font-medium tracking-wide
-        border transition-colors
-        flex items-center gap-2
-        ${
-          isHovered
-            ? "border-background text-background"
-            : "border-border text-muted-foreground"
-        }
-      `}
-                    >
-                      View Project <ExternalLink size={14} />
-                    </a>
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`
+          rounded-full px-4 py-[7px]
+          text-[11px] font-medium tracking-wide
+          border transition-colors
+          flex items-center gap-2
+          ${
+            isHovered
+              ? "border-background text-background"
+              : "border-border text-muted-foreground"
+          }
+        `}
+                      >
+                        {project.linkLabel ?? "View Project"} <ExternalLink size={14} />
+                      </a>
+                    )}
                   </div>
 
                   {/* Chevron for larger screens */}
@@ -473,25 +486,27 @@ const Projects: React.FC<{ projects: projectItem[] }> = ({ projects }) => {
                             ))}
                           </div>
 
-                          <a
-                            href={project.codeLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className={`
-                rounded-full px-4 py-[7px]
-                text-[11px] font-medium tracking-wide
-                border transition-colors
-                flex items-center gap-2 max-w-max
-                ${
-                  isHovered
-                    ? "border-background text-background"
-                    : "border-border text-muted-foreground"
-                }
-              `}
-                          >
-                            <Github size={14} /> View Code
-                          </a>
+                          {project.codeLink && (
+                            <a
+                              href={project.codeLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className={`
+                  rounded-full px-4 py-[7px]
+                  text-[11px] font-medium tracking-wide
+                  border transition-colors
+                  flex items-center gap-2 max-w-max
+                  ${
+                    isHovered
+                      ? "border-background text-background"
+                      : "border-border text-muted-foreground"
+                  }
+                `}
+                            >
+                              <Github size={14} /> View Code
+                            </a>
+                          )}
                         </div>
                       </div>
                     </motion.div>
