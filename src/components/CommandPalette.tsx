@@ -8,6 +8,7 @@ import {
   User,
   Mail,
   Github,
+  Instagram,
   Linkedin,
   Copy,
   Check,
@@ -122,6 +123,14 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
             "_blank",
             "noopener,noreferrer",
           ),
+      },
+      {
+        id: "social-instagram",
+        label: "Open Instagram",
+        group: "Social",
+        icon: <Instagram size={16} />,
+        keywords: "profile code.with.aswin",
+        action: () => window.open(profile.instagram, "_blank", "noopener,noreferrer"),
       },
       {
         id: "action-copy-email",
