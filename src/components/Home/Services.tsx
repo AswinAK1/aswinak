@@ -11,11 +11,11 @@ import SplitText from "../SplitText";
 
 const services: serviceItem[] = [
   { icon: "Globe", title: "Full-Stack Web Apps" },
-  { icon: "Brain", title: "AI/ML & Agentic Systems" },
-  { icon: "Workflow", title: "Algorithm Visualizers" },
-  { icon: "Code", title: "DSA & Competitive Programming" },
+  { icon: "Brain", title: "AI Integrations" },
+  { icon: "Workflow", title: "Workflow Automation" },
+  { icon: "Code", title: "Multi-Tenant CRM" },
   { icon: "Server", title: "REST API Design" },
-  { icon: "Package", title: "Open-Source Tooling" },
+  { icon: "Package", title: "Cloud Deployment" },
 ];
 
 const iconMap: Record<string, React.ElementType> = {
@@ -106,8 +106,7 @@ const Services: React.FC = () => {
               <SplitText as="span">What I Build</SplitText>
             </h2>
             <p className="mt-6 text-base sm:text-xl leading-[1.9] text-muted-foreground max-w-3xl">
-              The kind of problems I like solving — from full-stack products
-              to AI systems and algorithmic tools.
+              From CRM workflows and real-time communication to API integrations and production deployment.
             </p>
           </div>
         </motion.div>
