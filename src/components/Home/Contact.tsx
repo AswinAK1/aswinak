@@ -1,11 +1,11 @@
 "use client";
 
 import { memo } from "react";
-import { Mail, Linkedin, Github, Code2, ArrowUpRight } from "lucide-react";
+import { Mail, Github, Linkedin, Phone, ArrowUpRight } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeUp, hoverScale } from "../../utils/animations";
-import { useGithubStats } from "../../utils/useGithubStats";
+import { profile } from "../../utils/profile";
 import ContactForm from "./ContactForm";
 import SplitText from "../SplitText";
 
@@ -14,40 +14,32 @@ import SplitText from "../SplitText";
    ======================= */
 
 const Contact: React.FC = () => {
-  const { repoCount } = useGithubStats();
-
   const socialLinks = [
     {
       platform: "Email",
-      handle: "shekharsaurabhraj@gmail.com",
-      action: "Fastest reply",
-      icon: <Mail strokeWidth={1.5} className="w-6 h-6" />,
-      href: "mailto:shekharsaurabhraj@gmail.com",
-      isPrimary: true,
+      handle: profile.email,
+      icon: <Mail strokeWidth={1.5} className="h-6 w-6" />,
+      href: `mailto:${profile.email}`,
+    },
+    {
+      platform: "Phone",
+      handle: profile.phone,
+      icon: <Phone strokeWidth={1.5} className="h-6 w-6" />,
+      href: profile.phoneHref,
     },
     {
       platform: "LinkedIn",
       handle: "Professional profile",
-      action: "Connect",
-      icon: <Linkedin strokeWidth={1.5} className="w-6 h-6" />,
-      href: "https://www.linkedin.com/in/saurabh-raj-shekhar-8a92b73b0/",
-      isPrimary: false,
+      icon: <Linkedin strokeWidth={1.5} className="h-6 w-6" />,
+      href: profile.linkedin,
+      external: true,
     },
     {
       platform: "GitHub",
-      handle: `${repoCount}+ repos, all open`,
-      action: "Browse",
-      icon: <Github strokeWidth={1.5} className="w-6 h-6" />,
-      href: "https://github.com/Zephyrex21",
-      isPrimary: false,
-    },
-    {
-      platform: "Codolio",
-      handle: "300+ problems solved",
-      action: "View profile",
-      icon: <Code2 strokeWidth={1.5} className="w-6 h-6" />,
-      href: "https://codolio.com/profile/Zephyrex21",
-      isPrimary: false,
+      handle: "AswinAK1",
+      icon: <Github strokeWidth={1.5} className="h-6 w-6" />,
+      href: profile.github,
+      external: true,
     },
   ];
 
@@ -79,17 +71,9 @@ const Contact: React.FC = () => {
               variants={fadeUp}
               className="mt-10 max-w-lg text-lg sm:text-xl text-background/80 leading-relaxed"
             >
-              Whether it's a project, an internship opportunity, or a
-              complex engineering problem — I'm always open to thoughtful
-              conversations.
+              Get in touch about a project, a full-stack role, or a collaboration.
             </motion.p>
 
-            <motion.p
-              variants={fadeUp}
-              className="mt-6 text-base tracking-wide text-background/80"
-            >
-              Expect a reply within 24 hours.
-            </motion.p>
           </motion.div>
 
           {/* ================= RIGHT — SOCIAL CARDS ================= */}
@@ -118,17 +102,17 @@ const Contact: React.FC = () => {
                 <motion.a
                   key={link.platform}
                   href={link.href}
-                  target={link.platform === "Email" ? "_self" : "_blank"}
+                  target={link.external ? "_blank" : undefined}
                   rel="noopener noreferrer"
                   variants={fadeUp}
                   whileHover={hoverScale}
                   whileTap={{ scale: 0.98 }}
                   className="group relative flex items-center justify-between
-                           w-full rounded-2xl border border-border/50 px-6 py-5
+                           w-full rounded-2xl border border-border/50 px-4 py-5 sm:px-6
                            bg-transparent text-background transition-all duration-300
                            hover:bg-background hover:text-foreground hover:border-transparent cursor-pointer"
                 >
-                  <div className="flex items-center gap-5">
+                  <div className="flex items-center gap-3 sm:gap-5">
                     <span className="p-2 rounded-full border border-border/20 group-hover:border-foreground/20 transition-colors">
                       {link.icon}
                     </span>
@@ -136,32 +120,13 @@ const Contact: React.FC = () => {
                       <h3 className="text-lg font-bold leading-tight">
                         {link.platform}
                       </h3>
-                      <p className="text-sm opacity-60 font-light group-hover:opacity-80">
+                      <p className="break-all text-sm opacity-70 font-light group-hover:opacity-80">
                         {link.handle}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    {link.isPrimary && (
-                      <span
-                        className="hidden sm:flex px-3 py-1 text-[10px] uppercase tracking-wider
-                                     font-bold rounded-full bg-background text-foreground
-                                     group-hover:bg-foreground group-hover:text-background transition-colors"
-                      >
-                        {link.action}
-                      </span>
-                    )}
-                    <ArrowUpRight className="w-5 h-5 opacity-40 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-                  </div>
-
-                  {/* Mobile Pulse for Primary */}
-                  {link.isPrimary && (
-                    <span className="absolute top-3 right-3 flex h-2 w-2 sm:hidden">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                    </span>
-                  )}
+                  <ArrowUpRight className="h-5 w-5 shrink-0 opacity-40 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:opacity-100" />
                 </motion.a>
               ))}
             </motion.div>
@@ -180,7 +145,7 @@ const Contact: React.FC = () => {
             variants={fadeUp}
             className="text-xs tracking-widest uppercase text-background/50 mb-6"
           >
-            Or send a message directly
+            Message me on WhatsApp
           </motion.p>
           <ContactForm />
         </motion.div>
