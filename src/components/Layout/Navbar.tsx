@@ -1,9 +1,11 @@
+import { profile } from "../../utils/profile";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Github, Linkedin, Mail, Moon, Sun, Code2, Command } from "lucide-react";
+import { Github, Linkedin, Mail, Moon, Sun, Command } from "lucide-react";
 import { SocialLink, Theme } from "../../utils/constants";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { EASE_PREMIUM } from "../../utils/animations";
 import { acquireScrollLock, releaseScrollLock } from "../../utils/scrollLock";
+import "./StaggeredMenu.css";
 
 // Lazy-loaded: pulls in GSAP, which desktop visitors never need since this
 // only ever renders below the 768px breakpoint.
@@ -72,7 +74,7 @@ interface NavbarProps {
   onToggleTheme: () => void;
 }
 
-const SECTION_IDS = ["home", "projects", "tools", "skills", "about", "contact"];
+const SECTION_IDS = ["home", "projects", "skills", "about", "experience", "contact"];
 
 /* ===================== COMPONENT ===================== */
 
@@ -145,29 +147,12 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
     if (windowWidth >= 768) setMenuOpen(false);
   }, [windowWidth]);
 
-  const links = ["Projects", "Tools", "Skills", "About", "Contact"];
+  const links = ["Projects", "Skills", "About", "Experience", "Contact"];
 
   const socials: SocialLink[] = [
-    {
-      href: "https://github.com/Zephyrex21",
-      icon: <Github />,
-      label: "GitHub",
-    },
-    {
-      href: "https://www.linkedin.com/in/saurabh-raj-shekhar-8a92b73b0/",
-      icon: <Linkedin />,
-      label: "LinkedIn",
-    },
-    {
-      href: "https://codolio.com/profile/Zephyrex21",
-      icon: <Code2 />,
-      label: "Codolio",
-    },
-    {
-      href: "mailto:shekharsaurabhraj@gmail.com",
-      icon: <Mail />,
-      label: "Email",
-    },
+    { href: profile.github, icon: <Github />, label: "GitHub" },
+    { href: profile.linkedin, icon: <Linkedin />, label: "LinkedIn" },
+    { href: `mailto:${profile.email}`, icon: <Mail />, label: "Email" },
   ];
 
   const menuItems = links.map((item) => ({
@@ -241,7 +226,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
               animate="visible"
               className="font-funnel text-lg font-extrabold tracking-tight"
             >
-              Saurabh
+              Aswin
             </motion.a>
 
             <ul className="flex md:gap-5 xl:gap-6 text-base font-medium">
@@ -324,7 +309,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
       )}
 
       {/* ================= MOBILE ================= */}
-      {windowWidth < 768 && (
+      {windowWidth > 0 && windowWidth < 768 && (
         <Suspense fallback={null}>
           <StaggeredMenu
             items={menuItems}
