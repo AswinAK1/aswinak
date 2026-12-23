@@ -41,7 +41,16 @@ The separate `/api/contact` email endpoint uses the Resend settings in
   project without screenshots uses its configured gradient.
 - Replace the résumé at `public/assets/resume.pdf` and the portrait at
   `public/assets/aswin-ak-cutout.webp`.
-- Set `SITE_URL` to the public origin in the deployment environment to enable
-  canonical URLs, the sitemap, and social previews using `public/og-image.png`.
 - The theme toggle stores the visitor's preference in local storage.
   Open the command palette with Cmd/Ctrl+K or the navbar shortcut.
+
+## Search and social previews
+
+`SITE_URL` sets the canonical public URL, sitemap links, and social previews
+at build time. Vercel's production domain is used when `SITE_URL` is empty
+and Vercel exposes its system environment variables.
+
+Set `GOOGLE_SITE_VERIFICATION` to the HTML tag verification value from
+Google Search Console if using that verification method. After deployment,
+submit `/sitemap.xml` in Search Console. The social preview image is
+`public/og-image.png`.
