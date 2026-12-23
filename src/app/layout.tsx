@@ -9,31 +9,48 @@ import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "../index.css";
 import { profile } from "../utils/profile";
+import { siteDescription, siteName, siteTitle, siteUrl } from "./site";
 
-const siteUrl = process.env.SITE_URL;
-const title = `${profile.name} | ${profile.title}`;
 const socialImage = "/og-image.png";
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title,
-  description: profile.description,
+  metadataBase: siteUrl,
+  title: siteTitle,
+  description: siteDescription,
   authors: [{ name: profile.name }],
+  keywords: [
+    profile.name,
+    "Full-stack developer in Calicut",
+    "Full-stack developer in Kozhikode",
+    "React developer",
+    "Next.js developer",
+    "Node.js developer",
+    "NestJS",
+    "TypeScript",
+    "MongoDB",
+    "CRM SaaS development",
+    "Multi-tenant SaaS",
+    "REST API development",
+    "Socket.IO",
+  ],
   alternates: siteUrl ? { canonical: "/" } : undefined,
+  robots: { "max-image-preview": "large" },
+  verification: googleVerification ? { google: googleVerification } : undefined,
   icons: { icon: "/favicon.png", apple: "/favicon.png" },
   openGraph: {
     type: "website",
-    url: siteUrl,
-    title,
-    description: profile.description,
-    siteName: profile.name,
+    url: siteUrl?.href,
+    title: siteTitle,
+    description: siteDescription,
+    siteName,
     locale: "en_IN",
-    images: siteUrl ? [{ url: socialImage, width: 1200, height: 630, alt: profile.name }] : undefined,
+    images: siteUrl ? [{ url: socialImage, width: 1200, height: 630, alt: `Portrait of ${profile.name}` }] : undefined,
   },
   twitter: {
     card: siteUrl ? "summary_large_image" : "summary",
-    title,
-    description: profile.description,
+    title: siteTitle,
+    description: siteDescription,
     images: siteUrl ? [socialImage] : undefined,
   },
 };
