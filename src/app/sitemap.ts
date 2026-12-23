@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "./site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.SITE_URL;
-  return siteUrl ? [{ url: new URL("/", siteUrl).href }] : [];
+  return siteUrl ? [{ url: siteUrl.href }] : [];
 }
