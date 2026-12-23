@@ -7,25 +7,39 @@ import Services from "../components/Home/Services";
 import Contact from "../components/Home/Contact";
 import type { projectItem } from "../utils/constants";
 import { profile } from "../utils/profile";
+import { siteDescription, siteName, siteTitle, siteUrl } from "./site";
 
-const siteUrl = process.env.SITE_URL;
-
-const person = {
+const portfolioSchema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  url: siteUrl,
-  image: siteUrl ? new URL(profile.portrait, siteUrl).href : undefined,
-  jobTitle: profile.title,
-  description: profile.description,
-  sameAs: [profile.linkedin, profile.github, profile.instagram],
-  worksFor: {
-    "@type": "Organization",
-    name: "Luzid Craft Business Solutions LLP",
-  },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "MES Arts and Science College, Chathamangalam",
+  "@type": "ProfilePage",
+  url: siteUrl?.href,
+  name: siteTitle,
+  description: siteDescription,
+  inLanguage: "en-IN",
+  isPartOf: siteUrl ? {
+    "@type": "WebSite",
+    url: siteUrl.href,
+    name: siteName,
+  } : undefined,
+  mainEntity: {
+    "@type": "Person",
+    "@id": siteUrl ? new URL("#aswin-ak", siteUrl).href : undefined,
+    name: profile.name,
+    url: siteUrl?.href,
+    image: siteUrl ? new URL(profile.portrait, siteUrl).href : undefined,
+    jobTitle: profile.title,
+    description: profile.description,
+    sameAs: [profile.linkedin, profile.github, profile.instagram],
+    homeLocation: { "@type": "Place", name: profile.location },
+    knowsAbout: ["React", "Next.js", "Node.js", "NestJS", "REST APIs", "CRM SaaS", "Socket.IO"],
+    worksFor: {
+      "@type": "Organization",
+      name: "Luzid Craft Business Solutions LLP",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "MES Arts and Science College, Chathamangalam",
+    },
   },
 };
 
@@ -94,7 +108,7 @@ export default function Home() {
     <PortfolioShell>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema).replace(/</g, "\\u003c") }}
       />
       <Hero />
       <Projects projects={projects} />
